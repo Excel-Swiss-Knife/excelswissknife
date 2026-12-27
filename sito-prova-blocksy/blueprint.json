@@ -1,0 +1,46 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Excel Swiss Knife: prova del tema Blocksy",
+    "author": "excel-swiss-knife"
+  },
+  "landingPage": "/",
+  "features": {
+    "networking": true
+  },
+  "steps": [
+    {
+      "step": "login"
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "wordpress.org/themes",
+        "slug": "blocksy"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/tmp/icona.svg",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/excel-swiss-knife/excelswissknife/claude/project-thread-t30q6z/sito-prova-blocksy/icona.svg"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/tmp/setup.php",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/excel-swiss-knife/excelswissknife/claude/project-thread-t30q6z/sito-prova-blocksy/setup.php"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/tmp/setup.php';"
+    }
+  ]
+}
