@@ -104,10 +104,17 @@ $wp_rewrite->flush_rules();
 
 // --- Menu -------------------------------------------------------------------
 function esk_menu( $name, $items ) {
+	wp_delete_nav_menu( $name );
 	$m = wp_create_nav_menu( $name );
 	foreach ( $items as $i ) {
+		if ( ! get_post( $i[1] ) ) {
+			continue;
+		}
 		$parent = wp_update_nav_menu_item( $m, 0, array( 'menu-item-title' => $i[0], 'menu-item-object' => 'page', 'menu-item-object-id' => $i[1], 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) );
 		foreach ( isset( $i[2] ) ? $i[2] : array() as $s ) {
+			if ( ! get_post( $s[1] ) ) {
+				continue;
+			}
 			wp_update_nav_menu_item( $m, 0, array( 'menu-item-title' => $s[0], 'menu-item-object' => 'page', 'menu-item-object-id' => $s[1], 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish', 'menu-item-parent-id' => $parent ) );
 		}
 	}
@@ -134,5 +141,21 @@ $side = esk_menu( 'Strumenti', $tools );
 update_option( 'widget_nav_menu', array( 2 => array( 'title' => 'Strumenti', 'nav_menu' => $side ), '_multiwidget' => 1 ) );
 update_option( 'widget_custom_html', array( 2 => array( 'title' => 'Ultima release', 'content' => "<a href=\"$home/download/\">Stable - <strong>26.1.0</strong> (31/01/2026)</a>" ), '_multiwidget' => 1 ) );
 update_option( 'sidebars_widgets', array( 'sidebar-1' => array( 'nav_menu-2', 'custom_html-2' ), 'array_version' => 3 ) );
+
+// --- Blocksy: colori dell'icona, colonna laterale a sinistra nelle pagine -------
+$pal = array( '#0f6b4b', '#0b5239', '#3d4a45', '#12291f', '#dfe8e3', '#f5f9f6', '#fafcfb', '#ffffff' );
+$cp  = array();
+foreach ( $pal as $i => $c ) {
+	$cp[ 'color' . ( $i + 1 ) ] = array( 'color' => $c );
+}
+set_theme_mod( 'colorPalette', $cp );
+set_theme_mod( 'single_page_structure', 'type-2' );
+update_post_meta( $home_id, 'blocksy_post_meta_options', array( 'page_structure_type' => 'type-4', 'has_hero_section' => 'disabled', 'vertical_spacing_source' => 'custom', 'content_area_spacing' => 'none' ) );
+set_theme_mod( 'nav_menu_locations', array_fill_keys( array_keys( get_registered_nav_menus() ), $main ) );
+wp_update_custom_css_post( str_replace( 'ESK_ICON', $icon, file_get_contents( '/tmp/stile.css' ) ) );
+
+if ( $errors ) {
+	$wpdb->query( $wpdb->prepare( "UPDATE $wpdb->posts SET post_content = CONCAT(%s, post_content) WHERE ID = %d", '<p style="background:#fde8e8;padding:16px">Le pagine del sito non sono state lette: ' . esc_html( implode( '; ', $errors ) ) . '</p>', $home_id ) );
+}
 
 file_put_contents( '/tmp/esk-setup.json', wp_json_encode( array( 'errors' => $errors, 'pages' => count( $pages ), 'home' => $home_id, 'main' => $main, 'side' => $side ) ) );

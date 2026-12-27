@@ -32,6 +32,14 @@
     },
     {
       "step": "writeFile",
+      "path": "/tmp/stile.css",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/excel-swiss-knife/excelswissknife/claude/project-thread-t30q6z/sito-prova-blocksy/stile.css"
+      }
+    },
+    {
+      "step": "writeFile",
       "path": "/tmp/setup.php",
       "data": {
         "resource": "url",
