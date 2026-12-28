@@ -31,6 +31,30 @@
       }
     },
     {
+      "step": "mkdir",
+      "path": "/wordpress/wp-content/uploads"
+    },
+    {
+      "step": "mkdir",
+      "path": "/wordpress/wp-content/uploads/esk-font"
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/uploads/esk-font/outfit.woff2",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/excel-swiss-knife/excelswissknife/claude/project-thread-t30q6z/sito-prova-blocksy/outfit.woff2"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/uploads/esk-font/figtree.woff2",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/excel-swiss-knife/excelswissknife/claude/project-thread-t30q6z/sito-prova-blocksy/figtree.woff2"
+      }
+    },
+    {
       "step": "writeFile",
       "path": "/tmp/stile.css",
       "data": {
@@ -50,5 +74,9 @@
       "step": "runPHP",
       "code": "<?php require '/tmp/setup.php';"
     }
-  ]
+  ],
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  }
 }

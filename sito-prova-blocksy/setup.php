@@ -152,7 +152,24 @@ set_theme_mod( 'colorPalette', $cp );
 set_theme_mod( 'single_page_structure', 'type-2' );
 update_post_meta( $home_id, 'blocksy_post_meta_options', array( 'page_structure_type' => 'type-4', 'has_hero_section' => 'disabled', 'vertical_spacing_source' => 'custom', 'content_area_spacing' => 'none' ) );
 set_theme_mod( 'nav_menu_locations', array_fill_keys( array_keys( get_registered_nav_menus() ), $main ) );
-wp_update_custom_css_post( str_replace( 'ESK_ICON', $icon, file_get_contents( '/tmp/stile.css' ) ) );
+wp_update_custom_css_post( str_replace( array( 'ESK_ICON', 'ESK_HOME' ), array( $icon, $home ), file_get_contents( '/tmp/stile.css' ) ) );
+
+// Testata: pulsante Download accanto al menu, testata fissa allo scorrimento.
+if ( function_exists( 'blocksy_manager' ) ) {
+	$h   = blocksy_manager()->header_builder->get_default_value();
+	$sec = &$h['sections'][0];
+	$sec['items'][]  = array( 'id' => 'button', 'values' => array( 'header_button_text' => 'Download', 'header_button_link' => $home . '/download/' ) );
+	$sec['settings'] = array( 'has_sticky_header' => 'yes' );
+	foreach ( $sec['desktop'] as &$row ) {
+		foreach ( $row['placements'] as &$pl ) {
+			if ( in_array( 'menu', $pl['items'], true ) ) {
+				$pl['items'] = array( 'menu', 'search', 'button' );
+			}
+		}
+	}
+	unset( $row, $pl, $sec );
+	set_theme_mod( 'header_placements', $h );
+}
 
 if ( $errors ) {
 	$wpdb->query( $wpdb->prepare( "UPDATE $wpdb->posts SET post_content = CONCAT(%s, post_content) WHERE ID = %d", '<p style="background:#fde8e8;padding:16px">Le pagine del sito non sono state lette: ' . esc_html( implode( '; ', $errors ) ) . '</p>', $home_id ) );

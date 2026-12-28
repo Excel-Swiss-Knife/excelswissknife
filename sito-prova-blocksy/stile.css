@@ -1,6 +1,14 @@
+@font-face{font-family:Outfit;font-weight:100 900;font-display:swap;src:url("ESK_HOME/wp-content/uploads/esk-font/outfit.woff2") format("woff2")}
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url("ESK_HOME/wp-content/uploads/esk-font/figtree.woff2") format("woff2")}
+html:root,body{--theme-palette-color-1:#0f6b4b;--theme-palette-color-2:#0b5239;--theme-palette-color-3:#3d4a45;--theme-palette-color-4:#12291f;--theme-palette-color-5:#dfe8e3;--theme-palette-color-6:#f5f9f6;--theme-palette-color-7:#fafcfb;--theme-palette-color-8:#fff}
+body{--theme-font-family:Figtree,sans-serif;font-family:Figtree,sans-serif}
+h1,h2,h3,h4,h5,h6,.widget-title,#header .site-title,#header .site-title a{--theme-font-family:Outfit,sans-serif;font-family:Outfit,sans-serif;letter-spacing:-.02em;font-weight:600}
+#header .site-title{--theme-font-size:26px;font-size:26px}
+#header [class*="header-menu"]>ul>li>a,#header .sub-menu a,#offcanvas a{font-family:Figtree,sans-serif;font-size:16px;font-weight:500;text-transform:none;letter-spacing:0}
+#header .ct-button{font-family:Figtree,sans-serif;font-size:16px;font-weight:600;text-transform:none;letter-spacing:0;border-radius:8px}
 .site-title a::before{content:"";display:inline-block;width:32px;height:32px;margin-right:12px;vertical-align:-8px;background:url("ESK_ICON") center/contain no-repeat}
 .esk-hero{width:100vw;margin-left:calc(50% - 50vw)!important;background:#f5f9f6}
-.esk-in{max-width:1160px;margin:auto;padding:84px 24px;display:grid;grid-template-columns:1fr 300px;gap:80px;align-items:center}
+.esk-in{max-width:1290px;width:calc(100% - 2*var(--theme-container-edge-spacing,24px));margin:auto;padding:84px 0;display:grid;grid-template-columns:1fr 300px;gap:80px;align-items:center}
 .esk-hero h1{font-size:clamp(34px,4.6vw,56px);line-height:1.12;letter-spacing:-.02em;margin:0 0 22px}
 .esk-hero p{font-size:19px;max-width:640px}.esk-hero .esk-note{font-size:15px}.esk-ico{width:100%}
 .esk-act{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 18px}
